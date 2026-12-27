@@ -44,16 +44,11 @@ h1 {
   margin: 10px 0 2px;
 }
 
-.cat img,
-.cat canvas {
+.cat img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-}
-
-.cat [hidden] {
-  display: none;
 }
 
 .download {
@@ -112,5 +107,102 @@ footer a:hover {
 @media (prefers-reduced-motion: reduce) {
   .download {
     transition: none;
+  }
+}
+
+/* One rigid paw. The shoulder stays anchored throughout the wave. */
+.cat {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wave,
+.nod {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.paw {
+  position: absolute;
+  top: 60.3%;
+  left: 46.5%;
+  width: 9.2%;
+  height: 20.1%;
+  color: transparent;
+  border-radius: 47% 47% 52% 52% / 24% 24% 76% 76%;
+  background: #fff9ef;
+  transform-origin: 50% 20%;
+  transform: rotate(-11deg);
+  animation: wave 3.15s ease-in-out infinite;
+}
+
+.paw::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: clamp(2px, .34vh, 3px) solid currentColor;
+  border-radius: inherit;
+  /* Keep the shoulder open where the paw meets the body. */
+  mask-image: linear-gradient(transparent 27%, #000 46%);
+}
+
+@keyframes wave {
+  0%, 6%, 68%, 100% {
+    transform: rotate(-11deg);
+    color: transparent;
+  }
+
+  12%, 63% {
+    color: #080808;
+  }
+
+  22%, 38%, 54% {
+    transform: rotate(130deg);
+    color: #080808;
+  }
+
+  30%, 46% {
+    transform: rotate(100deg);
+    color: #080808;
+  }
+}
+
+/* The 24 head poses occupy one horizontal strip. */
+.nod {
+  display: none;
+}
+
+.cat .nod-frames {
+  width: 2400%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-width: none;
+}
+
+.hero:has(.download:is(:hover, :focus-visible)) .wave {
+  display: none;
+}
+
+.hero:has(.download:is(:hover, :focus-visible)) .nod {
+  display: block;
+}
+
+.hero:has(.download:is(:hover, :focus-visible)) .nod-frames {
+  animation: nod .94s steps(24, end) infinite;
+}
+
+@keyframes nod {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paw,
+  .hero:has(.download:is(:hover, :focus-visible)) .nod-frames {
+    animation: none;
   }
 }
