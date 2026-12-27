@@ -1,0 +1,13 @@
+/bin/
+/frames/
+/.vs/
+*.obj
+*.res
+*.pdb
+*.exe
+__pycache__/
+/bench.txt
+/headings.txt
+/simulation.txt
+/movie.txt
+/*.png
