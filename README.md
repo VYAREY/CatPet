@@ -8,6 +8,7 @@ A tiny desktop cat for Windows. One portable EXE, five coats, and a weakness for
 
 <p align="center">
   <a href="https://github.com/VYAREY/CatPet/raw/refs/heads/main/media/catpet.mp4"><strong>16-second demo · MP4 · 1080×1080 at 60 fps</strong></a> ·
+  <a href="https://vyarey.github.io/CatPet/">Download for Windows</a> ·
   <a href="#build-from-source">Build from source</a> ·
   <a href="LICENSE">Apache 2.0</a>
 </p>
